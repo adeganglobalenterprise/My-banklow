@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NinjaBank - Digital Banking Platform</title>
+    <link rel="stylesheet" href="banking-app.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            🏦 NinjaBank
+        </div>
+        <div class="navbar-menu">
+            <a class="nav-link" onclick="showTab('dashboard')">Dashboard</a>
+            <a class="nav-link" onclick="showTab('profile')">Profile</a>
+            <a class="nav-link" onclick="showTab('wallet')">Wallet</a>
+            <a class="nav-link" onclick="showTab('blockchain')">Blockchain</a>
+            <a class="nav-link" onclick="showTab('international')">International</a>
+            <a class="nav-link" onclick="showTab('transfers')">Transfers</a>
+            <a class="nav-link" onclick="showTab('signals')">📊 Signals</a>
+            <a class="nav-link" onclick="showTab('search')">🔍 Search</a>
+            <a class="nav-link" onclick="showTab('license')">🎫 License</a>
+            <a class="nav-link" onclick="showTab('alerts')">Alerts</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Status Messages -->
+        <div id="statusMessage" class="status-message"></div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">💰 Balance Board</h2>
+                </div>
+                <div class="balance-board">
+                    <h3>Available Balance</h3>
+                    <div class="balance-amount" id="mainBalance">₦0.00</div>
+                    <div class="balance-controls">
+                        <button class="btn btn-success" onclick="openCreditModal()">+ Credit</button>
+                        <button class="btn btn-danger" onclick="openDebitModal()">- Debit</button>
+                        <button class="btn btn-primary" onclick="openEditBalanceModal()">✏️ Edit Balance</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Quick Overview</h2>
+                </div>
+                <div class="wallet-grid">
+                    <div class="wallet-card">
+                        <h3>Wallet Balance</h3>
+                        <div class="balance-amount" id="walletBalance" style="font-size: 2rem;">₦0.00</div>
+                        <button class="btn btn-primary btn-small" onclick="showTab('wallet')">Manage Wallet</button>
+                    </div>
+                    <div class="wallet-card">
+                        <h3>Crypto Holdings</h3>
+                        <div class="balance-amount" id="cryptoBalance" style="font-size: 2rem;">$0.00</div>
+                        <button class="btn btn-primary btn-small" onclick="showTab('blockchain')">View Crypto</button>
+                    </div>
+                    <div class="wallet-card">
+                        <h3>Total Transactions</h3>
+                        <div class="balance-amount" id="totalTransactions" style="font-size: 2rem;">0</div>
+                        <button class="btn btn-primary btn-small" onclick="showTab('transfers')">View History</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 Recent Transactions</h2>
+                    <button class="btn btn-primary btn-small" onclick="showTab('transfers')">View All</button>
+                </div>
+                <ul class="transaction-list" id="recentTransactions">
+                    <li class="transaction-item" style="text-align: center; color: var(--text-secondary);">
+                        No transactions yet
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">👤 User Profile</h2>
+                    <button class="btn btn-primary btn-small" onclick="openEditProfileModal()">✏️ Edit Profile</button>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-photo-container">
+                        <img src="https://via.placeholder.com/200" alt="Profile Photo" class="profile-photo" id="profilePhoto">
+                        <div>
+                            <button class="btn btn-primary btn-small" onclick="document.getElementById('photoUpload').click()">📷 Upload Photo</button>
+                            <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="uploadProfilePhoto(event)">
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-label">Full Name</span>
+                            <span class="info-value" id="profileName">John Doe</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Date of Birth</span>
+                            <span class="info-value" id="profileDOB">01/01/1990</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Sex</span>
+                            <span class="info-value" id="profileSex">Male</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Country</span>
+                            <span class="info-value" id="profileCountry">Nigeria</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Account Number</span>
+                            <span class="info-value" id="profileAccount">1234567890</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" id="profileEmail">john@example.com</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Phone</span>
+                            <span class="info-value" id="profilePhone">+234 801 234 5678</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Account Type</span>
+                            <span class="info-value">Personal Account</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Tab -->
+        <div id="wallet" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">💳 Digital Wallet</h2>
+                    <button class="btn btn-success" onclick="generateWalletAddress()">🔄 Generate New Address</button>
+                </div>
+                <div class="wallet-grid">
+                    <div class="wallet-card">
+                        <h3>Debit Wallet</h3>
+                        <p class="info-label">Wallet Address:</p>
+                        <div class="wallet-address" id="debitWalletAddress">N/A</div>
+                        <p class="info-label" style="margin-top: 1rem;">Balance:</p>
+                        <div class="balance-amount" style="font-size: 2rem;" id="debitWalletBalance">₦0.00</div>
+                        <div class="balance-controls" style="margin-top: 1rem;">
+                            <button class="btn btn-success btn-small" onclick="openFundWalletModal()">+ Fund</button>
+                            <button class="btn btn-danger btn-small" onclick="openWithdrawWalletModal()">- Withdraw</button>
+                        </div>
+                    </div>
+                    <div class="wallet-card">
+                        <h3>Credit Wallet</h3>
+                        <p class="info-label">Wallet Address:</p>
+                        <div class="wallet-address" id="creditWalletAddress">N/A</div>
+                        <p class="info-label" style="margin-top: 1rem;">Balance:</p>
+                        <div class="balance-amount" style="font-size: 2rem;" id="creditWalletBalance">₦0.00</div>
+                        <div class="balance-controls" style="margin-top: 1rem;">
+                            <button class="btn btn-primary btn-small" onclick="openWalletTransferModal()">↔️ Transfer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blockchain Tab -->
+        <div id="blockchain" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">₿ Blockchain Wallet</h2>
+                    <button class="btn btn-success" onclick="generateCryptoAddress()">🔄 Generate Crypto Address</button>
+                </div>
+                <div class="wallet-grid">
+                    <div class="wallet-card">
+                        <h3>Bitcoin (BTC)</h3>
+                        <p class="info-label">Wallet Address:</p>
+                        <div class="wallet-address" id="btcWalletAddress">N/A</div>
+                        <p class="info-label" style="margin-top: 1rem;">Balance:</p>
+                        <div class="balance-amount" style="font-size: 1.5rem;" id="btcBalance">0.00000000 BTC</div>
+                        <button class="btn btn-primary btn-small" style="margin-top: 1rem;" onclick="openCryptoTransferModal('BTC')">Send BTC</button>
+                    </div>
+                    <div class="wallet-card">
+                        <h3>TRON (TRX)</h3>
+                        <p class="info-label">Wallet Address:</p>
+                        <div class="wallet-address" id="trxWalletAddress">N/A</div>
+                        <p class="info-label" style="margin-top: 1rem;">Balance:</p>
+                        <div class="balance-amount" style="font-size: 1.5rem;" id="trxBalance">0.00000000 TRX</div>
+                        <button class="btn btn-primary btn-small" style="margin-top: 1rem;" onclick="openCryptoTransferModal('TRX')">Send TRX</button>
+                    </div>
+                    <div class="wallet-card">
+                        <h3>TON (TON)</h3>
+                        <p class="info-label">Wallet Address:</p>
+                        <div class="wallet-address" id="tonWalletAddress">N/A</div>
+                        <p class="info-label" style="margin-top: 1rem;">Balance:</p>
+                        <div class="balance-amount" style="font-size: 1.5rem;" id="tonBalance">0.00000000 TON</div>
+                        <button class="btn btn-primary btn-small" style="margin-top: 1rem;" onclick="openCryptoTransferModal('TON')">Send TON</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Supported Cryptocurrencies</h2>
+                </div>
+                <div class="crypto-grid">
+                    <div class="crypto-item">
+                        <div class="crypto-icon btc-icon">₿</div>
+                        <div>
+                            <strong>Bitcoin</strong>
+                            <p class="info-label">BTC</p>
+                        </div>
+                    </div>
+                    <div class="crypto-item">
+                        <div class="crypto-icon trx-icon">TRX</div>
+                        <div>
+                            <strong>TRON</strong>
+                            <p class="info-label">TRX</p>
+                        </div>
+                    </div>
+                    <div class="crypto-item">
+                        <div class="crypto-icon ton-icon">TON</div>
+                        <div>
+                            <strong>TON</strong>
+                            <p class="info-label">TON</p>
+                        </div>
+                    </div>
+                    <div class="crypto-item">
+                        <div class="crypto-icon eth-icon">Ξ</div>
+                        <div>
+                            <strong>Ethereum</strong>
+                            <p class="info-label">ETH</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- International Tab -->
+        <div id="international" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🌍 International Banking</h2>
+                    <button class="btn btn-primary" onclick="openCurrencyConverterModal()">💱 Currency Converter</button>
+                </div>
+                <div class="currency-grid">
+                    <div class="currency-card">
+                        <div class="currency-symbol">$</div>
+                        <div class="currency-name">US Dollar</div>
+                        <div class="currency-balance" id="usdBalance">$0.00</div>
+                        <button class="btn btn-success btn-small" style="margin-top: 1rem; background: white; color: #667eea;" onclick="openInternationalDepositModal('USD')">+ Deposit</button>
+                    </div>
+                    <div class="currency-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <div class="currency-symbol">€</div>
+                        <div class="currency-name">Euro</div>
+                        <div class="currency-balance" id="eurBalance">€0.00</div>
+                        <button class="btn btn-success btn-small" style="margin-top: 1rem; background: white; color: #f5576c;" onclick="openInternationalDepositModal('EUR')">+ Deposit</button>
+                    </div>
+                    <div class="currency-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <div class="currency-symbol">£</div>
+                        <div class="currency-name">British Pound</div>
+                        <div class="currency-balance" id="gbpBalance">£0.00</div>
+                        <button class="btn btn-success btn-small" style="margin-top: 1rem; background: white; color: #00f2fe;" onclick="openInternationalDepositModal('GBP')">+ Deposit</button>
+                    </div>
+                    <div class="currency-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <div class="currency-symbol">₦</div>
+                        <div class="currency-name">Nigerian Naira</div>
+                        <div class="currency-balance" id="ngnBalance">₦0.00</div>
+                        <button class="btn btn-success btn-small" style="margin-top: 1rem; background: white; color: #38f9d7;" onclick="openInternationalDepositModal('NGN')">+ Deposit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transfers Tab -->
+        <div id="transfers" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🏦 Bank Transfers</h2>
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTransferTab('commercial')">Commercial Banks</button>
+                    <button class="tab-btn" onclick="showTransferTab('microfinance')">Microfinance Banks</button>
+                </div>
+                
+                <div id="commercial" class="tab-content active">
+                    <div class="bank-grid">
+                        <div class="bank-item" onclick="selectBank(this, 'Access Bank')">Access Bank</div>
+                        <div class="bank-item" onclick="selectBank(this, 'GTBank')">GTBank</div>
+                        <div class="bank-item" onclick="selectBank(this, 'First Bank')">First Bank</div>
+                        <div class="bank-item" onclick="selectBank(this, 'UBA')">UBA</div>
+                        <div class="bank-item" onclick="selectBank(this, 'Zenith Bank')">Zenith Bank</div>
+                        <div class="bank-item" onclick="selectBank(this, 'Wema Bank')">Wema Bank</div>
+                        <div class="bank-item" onclick="selectBank(this, 'Sterling Bank')">Sterling Bank</div>
+                        <div class="bank-item" onclick="selectBank(this, 'Fidelity Bank')">Fidelity Bank</div>
+                    </div>
+                </div>
+
+                <div id="microfinance" class="tab-content">
+                    <div class="bank-grid">
+                        <div class="bank-item" onclick="selectBank(this, 'LAPO MfB')">LAPO MfB</div>
+                        <div class="bank-item" onclick="selectBank(this, 'Fortis MfB')">Fortis MfB</div>
+                        <div class="bank-item" onclick="selectBank(this, 'MoneyBox MfB')">MoneyBox MfB</div>
+                        <div class="bank-item" onclick="selectBank(this, 'SafeTrust MfB')">SafeTrust MfB</div>
+                        <div class="bank-item" onclick="selectBank(this, 'Abbey MfB')">Abbey MfB</div>
+                        <div class="bank-item" onclick="selectBank(this, 'FINT MfB')">FINT MfB</div>
+                    </div>
+                </div>
+
+                <div id="bankTransferForm" style="margin-top: 2rem; display: none;">
+                    <h3 style="margin-bottom: 1rem;">Transfer to: <span id="selectedBankName"></span></h3>
+                    <div class="form-group">
+                        <label class="form-label">Account Number</label>
+                        <input type="text" class="form-input" id="transferAccountNumber" placeholder="Enter account number" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account Name</label>
+                        <input type="text" class="form-input" id="transferAccountName" placeholder="Account name will appear here" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Amount (₦)</label>
+                        <input type="number" class="form-input" id="transferAmount" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description (Optional)</label>
+                        <input type="text" class="form-input" id="transferDescription" placeholder="Enter description">
+                    </div>
+                    <button class="btn btn-success" onclick="executeBankTransfer()">💸 Transfer Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 Transaction History</h2>
+                </div>
+                <ul class="transaction-list" id="fullTransactionList">
+                    <li class="transaction-item" style="text-align: center; color: var(--text-secondary);">
+                        No transactions yet
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Signals Tab -->
+        <div id="signals" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Free Banking Signals</h2>
+                    <button class="btn btn-primary btn-small" onclick="refreshSignals()">🔄 Refresh Signals</button>
+                </div>
+                
+                <div class="signal-dashboard">
+                    <div class="signal-card">
+                        <div class="signal-type">Local Banking Signal</div>
+                        <div class="signal-value">Strong Buy</div>
+                        <div class="signal-change positive">+15.2%</div>
+                    </div>
+                    <div class="signal-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <div class="signal-type">International Signal</div>
+                        <div class="signal-value">Hold</div>
+                        <div class="signal-change">+2.8%</div>
+                    </div>
+                    <div class="signal-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <div class="signal-type">Crypto Signal</div>
+                        <div class="signal-value">Buy</div>
+                        <div class="signal-change positive">+28.5%</div>
+                    </div>
+                    <div class="signal-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <div class="signal-type">Forex Signal</div>
+                        <div class="signal-value">Sell</div>
+                        <div class="signal-change negative">-3.2%</div>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <h2 class="card-title">📈 Market Insights & Recommendations</h2>
+                </div>
+                
+                <ul class="signal-list" id="signalList">
+                    <li class="signal-item">
+                        <div class="signal-icon">🏦</div>
+                        <div class="signal-content">
+                            <div class="signal-title">NGN/USD Exchange Rate</div>
+                            <div class="signal-description">Expecting appreciation in next 48 hours</div>
+                        </div>
+                        <span class="signal-badge buy">BUY</span>
+                    </li>
+                    <li class="signal-item">
+                        <div class="signal-icon">₿</div>
+                        <div class="signal-content">
+                            <div class="signal-title">Bitcoin (BTC)</div>
+                            <div class="signal-description">Strong momentum, potential breakout</div>
+                        </div>
+                        <span class="signal-badge buy">BUY</span>
+                    </li>
+                    <li class="signal-item">
+                        <div class="signal-icon">€</div>
+                        <div class="signal-content">
+                            <div class="signal-title">EUR/NGN Pair</div>
+                            <div class="signal-description">Consolidation phase, wait for confirmation</div>
+                        </div>
+                        <span class="signal-badge hold">HOLD</span>
+                    </li>
+                    <li class="signal-item">
+                        <div class="signal-icon">📊</div>
+                        <div class="signal-content">
+                            <div class="signal-title">Stock Market</div>
+                            <div class="signal-description">Bearish trend expected short-term</div>
+                        </div>
+                        <span class="signal-badge sell">SELL</span>
+                    </li>
+                    <li class="signal-item">
+                        <div class="signal-icon">💎</div>
+                        <div class="signal-content">
+                            <div class="signal-title">Gold (XAU)</div>
+                            <div class="signal-description">Safe haven asset, accumulation phase</div>
+                        </div>
+                        <span class="signal-badge buy">BUY</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="search" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🔍 Google Search & Address Lookup</h2>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="googleSearchInput" placeholder="Search Google for banking information...">
+                        <button class="search-button" onclick="executeGoogleSearch()">🔍 Search</button>
+                    </div>
+                </div>
+
+                <div class="address-lookup">
+                    <h3 style="margin-bottom: 1rem;">🌐 HTTP/HTTPS Address Lookup</h3>
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="httpAddressInput" placeholder="Enter website URL (e.g., https://example.com)">
+                        <button class="search-button" onclick="lookupAddress()">🔍 Lookup</button>
+                    </div>
+                    <div class="lookup-result" id="lookupResult"></div>
+                </div>
+
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+
+        <!-- License Tab -->
+        <div id="license" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🎫 Free Transaction License</h2>
+                    <span class="transaction-license-badge license-verified">
+                        ✅ VERIFIED FREE LICENSE
+                    </span>
+                </div>
+                
+                <div class="license-card">
+                    <div class="license-icon">🎫</div>
+                    <div class="license-status">✅ LICENSE ACTIVE</div>
+                    <div class="license-type">UNLIMITED FREE TRANSACTION LICENSE</div>
+                    <div class="license-number">LIC-2024-FREE-NINJABANK-UNLIMITED</div>
+                    <p style="margin-top: 1rem; opacity: 0.9;">
+                        Your account is fully licensed for unlimited free transactions across all banking services.
+                    </p>
+
+                    <div class="license-features">
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Unlimited Local Bank Transfers (Commercial & Microfinance)</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Unlimited International Wire Transfers (USD, EUR, GBP)</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Unlimited Cryptocurrency Transactions (BTC, TRX, TON, ETH)</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Free Wallet Operations (Debit & Credit Wallets)</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>No Transaction Fees - 100% Free</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Free Banking Signals & Market Insights</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Free Currency Conversion Services</span>
+                        </div>
+                        <div class="license-feature">
+                            <span class="license-feature-icon">✅</span>
+                            <span>Free SMS & Email Alerts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <h2 class="card-title">📋 License Permissions</h2>
+                </div>
+
+                <div class="license-permissions">
+                    <div class="permission-card">
+                        <div class="permission-icon">🏦</div>
+                        <div class="permission-name">Local Transfers</div>
+                        <div class="permission-status">✅ UNLIMITED</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">🌍</div>
+                        <div class="permission-name">International Transfers</div>
+                        <div class="permission-status">✅ UNLIMITED</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">₿</div>
+                        <div class="permission-name">Crypto Transactions</div>
+                        <div class="permission-status">✅ UNLIMITED</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">💳</div>
+                        <div class="permission-name">Wallet Operations</div>
+                        <div class="permission-status">✅ UNLIMITED</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">📊</div>
+                        <div class="permission-name">Banking Signals</div>
+                        <div class="permission-status">✅ FREE</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">🔍</div>
+                        <div class="permission-name">Search Services</div>
+                        <div class="permission-status">✅ FREE</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">💱</div>
+                        <div class="permission-name">Currency Exchange</div>
+                        <div class="permission-status">✅ FREE</div>
+                    </div>
+                    <div class="permission-card">
+                        <div class="permission-icon">🔔</div>
+                        <div class="permission-name">Alert Services</div>
+                        <div class="permission-status">✅ FREE</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <h2 class="card-title">📜 License Agreement</h2>
+                    </div>
+                    <div style="padding: 1rem; background: var(--background-color); border-radius: 0.5rem;">
+                        <p style="margin-bottom: 1rem;">
+                            This Free Transaction License grants you unlimited access to all NinjaBank services without any transaction fees, subscription costs, or hidden charges. This license is valid for lifetime use and includes all current and future features.
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            <strong>License Terms:</strong>
+                        </p>
+                        <ul style="margin-left: 1.5rem; line-height: 2;">
+                            <li>Unlimited transactions across all banking services</li>
+                            <li>No fees for local, international, or crypto transfers</li>
+                            <li>Free access to real-time banking signals</li>
+                            <li>Free currency conversion and exchange services</li>
+                            <li>Free SMS and email notification services</li>
+                            <li>Lifetime validity with no renewal required</li>
+                            <li>Access to all premium features at no cost</li>
+                        </ul>
+                        <p style="margin-top: 1rem; margin-bottom: 0;">
+                            <strong>License Valid Since:</strong> <span id="licenseValidSince"></span><br>
+                            <strong>License Expires:</strong> Never (Lifetime)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Tab -->
+        <div id="alerts" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🔔 Alert Settings</h2>
+                </div>
+                <div class="alert-section">
+                    <div class="alert-card">
+                        <h3>📱 SMS Alerts</h3>
+                        <div class="alert-toggle">
+                            <span>Transaction SMS</span>
+                            <div class="toggle-switch active" onclick="toggleAlert(this, 'transactionSMS')"></div>
+                        </div>
+                        <div class="alert-toggle">
+                            <span>Balance SMS</span>
+                            <div class="toggle-switch active" onclick="toggleAlert(this, 'balanceSMS')"></div>
+                        </div>
+                        <div class="alert-toggle">
+                            <span>Login SMS</span>
+                            <div class="toggle-switch active" onclick="toggleAlert(this, 'loginSMS')"></div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label class="form-label">SMS Phone Number</label>
+                            <input type="text" class="form-input" id="smsPhoneNumber" value="+234 801 234 5678">
+                        </div>
+                    </div>
+                    <div class="alert-card">
+                        <h3>📧 Email Alerts</h3>
+                        <div class="alert-toggle">
+                            <span>Transaction Email</span>
+                            <div class="toggle-switch active" onclick="toggleAlert(this, 'transactionEmail')"></div>
+                        </div>
+                        <div class="alert-toggle">
+                            <span>Balance Email</span>
+                            <div class="toggle-switch" onclick="toggleAlert(this, 'balanceEmail')"></div>
+                        </div>
+                        <div class="alert-toggle">
+                            <span>Security Email</span>
+                            <div class="toggle-switch active" onclick="toggleAlert(this, 'securityEmail')"></div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="alertEmail" value="john@example.com">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveAlertSettings()">💾 Save Alert Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Credit Modal -->
+    <div id="creditModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💰 Credit Account</h3>
+                <button class="modal-close" onclick="closeModal('creditModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount (₦)</label>
+                <input type="number" class="form-input" id="creditAmount" placeholder="Enter amount to credit">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-input" id="creditDescription" placeholder="Enter description">
+            </div>
+            <button class="btn btn-success" onclick="executeCredit()">✅ Credit Account</button>
+        </div>
+    </div>
+
+    <!-- Debit Modal -->
+    <div id="debitModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💸 Debit Account</h3>
+                <button class="modal-close" onclick="closeModal('debitModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount (₦)</label>
+                <input type="number" class="form-input" id="debitAmount" placeholder="Enter amount to debit">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-input" id="debitDescription" placeholder="Enter description">
+            </div>
+            <button class="btn btn-danger" onclick="executeDebit()">❌ Debit Account</button>
+        </div>
+    </div>
+
+    <!-- Edit Balance Modal -->
+    <div id="editBalanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✏️ Edit Balance</h3>
+                <button class="modal-close" onclick="closeModal('editBalanceModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">New Balance (₦)</label>
+                <input type="number" class="form-input" id="newBalance" placeholder="Enter new balance">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Reason</label>
+                <input type="text" class="form-input" id="balanceReason" placeholder="Enter reason for change">
+            </div>
+            <button class="btn btn-primary" onclick="executeEditBalance()">💾 Update Balance</button>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✏️ Edit Profile</h3>
+                <button class="modal-close" onclick="closeModal('editProfileModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="editName" placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-input" id="editDOB">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sex</label>
+                <select class="form-select" id="editSex">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Country</label>
+                <input type="text" class="form-input" id="editCountry" placeholder="Enter country">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="editEmail" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="text" class="form-input" id="editPhone" placeholder="Enter phone number">
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+        </div>
+    </div>
+
+    <!-- Fund Wallet Modal -->
+    <div id="fundWalletModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💰 Fund Wallet</h3>
+                <button class="modal-close" onclick="closeModal('fundWalletModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select Wallet</label>
+                <select class="form-select" id="fundWalletType">
+                    <option value="debit">Debit Wallet</option>
+                    <option value="credit">Credit Wallet</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount (₦)</label>
+                <input type="number" class="form-input" id="fundWalletAmount" placeholder="Enter amount">
+            </div>
+            <button class="btn btn-success" onclick="executeFundWallet()">✅ Fund Wallet</button>
+        </div>
+    </div>
+
+    <!-- Withdraw Wallet Modal -->
+    <div id="withdrawWalletModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💸 Withdraw from Wallet</h3>
+                <button class="modal-close" onclick="closeModal('withdrawWalletModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select Wallet</label>
+                <select class="form-select" id="withdrawWalletType">
+                    <option value="debit">Debit Wallet</option>
+                    <option value="credit">Credit Wallet</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount (₦)</label>
+                <input type="number" class="form-input" id="withdrawWalletAmount" placeholder="Enter amount">
+            </div>
+            <button class="btn btn-danger" onclick="executeWithdrawWallet()">❌ Withdraw</button>
+        </div>
+    </div>
+
+    <!-- Crypto Transfer Modal -->
+    <div id="cryptoTransferModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>₿ Send Cryptocurrency</h3>
+                <button class="modal-close" onclick="closeModal('cryptoTransferModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cryptocurrency</label>
+                <input type="text" class="form-input" id="cryptoType" readonly>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Recipient Wallet Address</label>
+                <input type="text" class="form-input" id="cryptoRecipientAddress" placeholder="Enter recipient wallet address">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount</label>
+                <input type="number" step="0.00000001" class="form-input" id="cryptoAmount" placeholder="Enter amount">
+            </div>
+            <button class="btn btn-success" onclick="executeCryptoTransfer()">✅ Send Cryptocurrency</button>
+        </div>
+    </div>
+
+    <!-- Currency Converter Modal -->
+    <div id="currencyConverterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💱 Currency Converter</h3>
+                <button class="modal-close" onclick="closeModal('currencyConverterModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">From</label>
+                <select class="form-select" id="convertFrom">
+                    <option value="USD">US Dollar (USD)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                    <option value="GBP">British Pound (GBP)</option>
+                    <option value="NGN">Nigerian Naira (NGN)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">To</label>
+                <select class="form-select" id="convertTo">
+                    <option value="NGN">Nigerian Naira (NGN)</option>
+                    <option value="USD">US Dollar (USD)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                    <option value="GBP">British Pound (GBP)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount</label>
+                <input type="number" class="form-input" id="convertAmount" placeholder="Enter amount">
+            </div>
+            <button class="btn btn-primary" onclick="executeCurrencyConversion()">💱 Convert</button>
+            <div id="conversionResult" style="margin-top: 1rem; font-size: 1.25rem; font-weight: bold; text-align: center;"></div>
+        </div>
+    </div>
+
+    <!-- International Deposit Modal -->
+    <div id="internationalDepositModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💰 Deposit to Currency Account</h3>
+                <button class="modal-close" onclick="closeModal('internationalDepositModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Currency</label>
+                <input type="text" class="form-input" id="depositCurrency" readonly>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount</label>
+                <input type="number" class="form-input" id="depositAmount" placeholder="Enter amount">
+            </div>
+            <button class="btn btn-success" onclick="executeInternationalDeposit()">✅ Deposit</button>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="banking-app.js"></script>
+</body>
+</html>
